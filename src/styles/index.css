@@ -1,0 +1,223 @@
+@import "tailwindcss" source("..");
+@import "./fonts.css";
+
+/* ---------------------------------------------------------------- tokens */
+@theme {
+  --color-*: initial;
+  --color-navy: #0d1b2a;
+  --color-navy-soft: #1b263b;
+  --color-slate: #415a77;
+  --color-sage: #778d7a;
+  --color-beige: #d4c4a8;
+  --color-ivory: #f4f1de;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-display: "Libre Caslon Display", "Libre Caslon Text", Georgia, serif;
+  --font-sans: "Albert Sans", "Helvetica Neue", Arial, sans-serif;
+
+  --radius-chip: 10px;
+  --radius-control: 14px;
+  --radius-card: 24px;
+  --radius-panel: 32px;
+
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --gutter: 8px;
+  --page: clamp(20px, 4.2vw, 72px);
+  --header-h: 68px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-x: env(safe-area-inset-left, 0px);
+}
+@media (min-width: 768px) {
+  :root {
+    --gutter: 12px;
+    --header-h: 76px;
+  }
+}
+
+/* ------------------------------------------------------------------ base */
+@layer base {
+  html {
+    background: var(--color-ivory);
+    color: var(--color-navy);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overscroll-behavior: none;
+    color-scheme: light;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+    /* No chained overscroll: keeps pull-to-refresh and rail scrolls in check. */
+    overscroll-behavior-y: none;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button,
+  a,
+  label,
+  select {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    /* Removes the 300ms tap delay and double-tap zoom on Android WebViews. */
+    touch-action: manipulation;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  ::selection {
+    background: var(--color-navy);
+    color: var(--color-ivory);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-slate);
+    outline-offset: 3px;
+    border-radius: var(--radius-chip);
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-beige);
+  }
+}
+
+/* Continuous (squircle) corners where the browser supports them. */
+@supports (corner-shape: squircle) {
+  .rounded-control,
+  .rounded-card,
+  .rounded-panel,
+  .rounded-chip {
+    corner-shape: squircle;
+  }
+  .rounded-control { border-radius: 20px; }
+  .rounded-card { border-radius: 38px; }
+  .rounded-panel { border-radius: 52px; }
+}
+
+/* ------------------------------------------------------------- utilities */
+@utility type-hero {
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 10.6vw, 11.5rem);
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+}
+@utility type-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.7rem, 6.2vw, 6.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.022em;
+}
+@utility type-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.4vw, 3.4rem);
+  line-height: 1.04;
+}
+@utility type-name {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  line-height: 1.18;
+  letter-spacing: -0.005em;
+}
+@utility px-page {
+  padding-inline: var(--page);
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+/* Safe-area insets for phones with notches, gesture bars and immersive modes. */
+@utility pt-safe {
+  padding-top: var(--safe-top);
+}
+@utility pb-safe {
+  padding-bottom: var(--safe-bottom);
+}
+@utility pl-safe {
+  padding-left: var(--safe-x);
+}
+@utility pr-safe {
+  padding-right: var(--safe-x);
+}
+/* Momentum scrolling and contained overscroll for touch rails. */
+@utility touch-rail {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+/* Momentum scrolling for scrollable panels inside sheets. */
+@utility touch-y {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+
+/*
+ * A rounded window GSAP can open and close. The insets are registered custom
+ * properties because browsers shorten computed inset() values, which breaks
+ * tweening the clip-path string directly.
+ */
+@property --clip-t { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@property --clip-r { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@property --clip-b { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@property --clip-l { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@property --clip-radius { syntax: "<length>"; inherits: false; initial-value: 24px; }
+.clip-window {
+  clip-path: inset(var(--clip-t) var(--clip-r) var(--clip-b) var(--clip-l) round var(--clip-radius));
+}
+
+/* SplitText line masks: keep descenders inside the mask. */
+.split-line-mask {
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+/* Underline that draws in on hover. */
+.link-draw {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.45s var(--ease-lux);
+  padding-bottom: 3px;
+}
+.link-draw:hover,
+.link-draw[aria-current="page"],
+.link-draw.is-on {
+  background-size: 100% 1px;
+}
+
+/* --------------------------------------------------------- lenis runtime */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

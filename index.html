@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <title>OAKORY | Luxury clothing and outerwear</title>
+    <meta name="description" content="OAKORY makes coats, tailoring, knitwear and dresses in natural cloth, cut to be worn for years." />
+    <meta name="theme-color" content="#0D1B2A" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="OAKORY" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/libre-caslon-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/albert-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- WebView polyfills: older Android WebViews (Chrome 61-63) support ES
+      modules but lack ResizeObserver (Chrome 64+). The app constructs a
+      ResizeObserver at startup via Lenis smooth-scroll, and an
+      IntersectionObserver for scroll reveals — both unguarded. Without them the
+      constructor throws at init and only the background colour shows. This
+      classic script runs before the deferred module bundle, so the
+      constructors exist before the app initializes. -->
+    <script>
+      (function () {
+        "use strict";
+        if (typeof window.ResizeObserver !== "function") {
+          function RO(callback) {
+            this.callback = callback;
+            this.elements = new Set();
+            this._handler = this._fire.bind(this);
+          }
+          RO.prototype.observe = function (el) {
+            this.elements.add(el);
+            window.addEventListener("resize", this._handler);
+            window.addEventListener("orientationchange", this._handler);
+            this._fire();
+          };
+          RO.prototype.unobserve = function (el) { this.elements.delete(el); };
+          RO.prototype.disconnect = function () {
+            window.removeEventListener("resize", this._handler);
+            window.removeEventListener("orientationchange", this._handler);
+            this.elements.clear();
+          };
+          RO.prototype._fire = function () {
+            var self = this;
+            var entries = Array.prototype.slice.call(self.elements).map(function (el) {
+              return {
+                target: el,
+                contentRect: {
+                  width: el.offsetWidth, height: el.offsetHeight,
+                  top: 0, left: 0, right: el.offsetWidth, bottom: el.offsetHeight,
+                  x: 0, y: 0, toJSON: function () { return this; }
+                },
+                borderBoxSize: [], contentBoxSize: [], devicePixelContentBoxSize: []
+              };
+            });
+            try { self.callback(entries, self); } catch (e) {}
+          };
+          window.ResizeObserver = RO;
+        }
+        if (typeof window.IntersectionObserver !== "function") {
+          function IO(callback, options) {
+            this.callback = callback;
+            this.options = options || {};
+            this.elements = new Set();
+            this._handler = this._fire.bind(this);
+          }
+          function inView(el) {
+            var r = el.getBoundingClientRect();
+            var vh = window.innerHeight || document.documentElement.clientHeight;
+            var vw = window.innerWidth || document.documentElement.clientWidth;
+            return r.top < vh && r.bottom > 0 && r.left < vw && r.right > 0;
+          }
+          IO.prototype.observe = function (el) {
+            this.elements.add(el);
+            window.addEventListener("scroll", this._handler, { passive: true });
+            window.addEventListener("resize", this._handler);
+            window.addEventListener("orientationchange", this._handler);
+            this._fire();
+          };
+          IO.prototype.unobserve = function (el) { this.elements.delete(el); };
+          IO.prototype.disconnect = function () {
+            window.removeEventListener("scroll", this._handler);
+            window.removeEventListener("resize", this._handler);
+            window.removeEventListener("orientationchange", this._handler);
+            this.elements.clear();
+          };
+          IO.prototype._fire = function () {
+            var self = this;
+            var entries = Array.prototype.slice.call(self.elements).map(function (el) {
+              var visible = inView(el);
+              return {
+                target: el,
+                isIntersecting: visible,
+                intersectionRatio: visible ? 1 : 0,
+                boundingClientRect: el.getBoundingClientRect(),
+                intersectionRect: el.getBoundingClientRect(),
+                rootBounds: null, time: 0
+              };
+            });
+            try { self.callback(entries, self); } catch (e) {}
+          };
+          window.IntersectionObserver = IO;
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>OAKORY needs JavaScript to show the collection and your bag.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,302 @@
+{
+  "widths": [
+    {
+      "width": 320,
+      "height": 800,
+      "overflow": {
+        "docW": 320,
+        "overflowPx": 0,
+        "offenders": [],
+        "clipped": [],
+        "issues": []
+      },
+      "screenshots": [
+        "home-320-0.png",
+        "home-320-35.png",
+        "home-320-70.png",
+        "home-320-100.png"
+      ],
+      "overflow_after_scroll": {
+        "docW": 320,
+        "overflowPx": 0,
+        "offenders": [],
+        "clipped": [],
+        "issues": []
+      }
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "overflow": {
+        "docW": 360,
+        "overflowPx": 0,
+        "offenders": [],
+        "clipped": [],
+        "issues": []
+      },
+      "screenshots": [
+        "home-360-0.png",
+        "home-360-35.png",
+        "home-360-70.png",
+        "home-360-100.png"
+      ],
+      "overflow_after_scroll": {
+        "docW": 360,
+        "overflowPx": 0,
+        "offenders": [],
+        "clipped": [],
+        "issues": []
+      }
+    },
+    {
+      "width": 375,
+      "height": 800,
+      "overflow": {
+        "docW": 375,
+        "overflowPx": 0,
+        "offenders": [],
+        "clipped": [],
+        "issues": []
+      },
+      "screenshots": [
+        "home-375-0.png",
+        "home-375-35.png",
+        "home-375-70.png",
+        "home-375-100.png"
+      ],
+      "overflow_after_scroll": {
+        "docW": 375,
+        "overflowPx": 0,
+        "offenders": [],
+        "clipped": [],
+        "issues": []
+      }
+    },
+    {
+      "width": 390,
+      "height": 800,
+      "overflow": {
+        "docW": 390,
+        "overflowPx": 0,
+        "offenders": [],
+        "clipped": [],
+        "issues": []
+      },
+      "screenshots": [
+        "home-390-0.png",
+        "home-390-35.png",
+        "home-390-70.png",
+        "home-390-100.png"
+      ],
+      "overflow_after_scroll": {
+        "docW": 390,
+        "overflowPx": 0,
+        "offenders": [],
+        "clipped": [],
+        "issues": []
+      }
+    },
+    {
+      "width": 414,
+      "height": 800,
+      "overflow": {
+        "docW": 414,
+        "overflowPx": 0,
+        "offenders": [],
+        "clipped": [],
+        "issues": []
+      },
+      "screenshots": [
+        "home-414-0.png",
+        "home-414-35.png",
+        "home-414-70.png",
+        "home-414-100.png"
+      ],
+      "overflow_after_scroll": {
+        "docW": 414,
+        "overflowPx": 0,
+        "offenders": [],
+        "clipped": [],
+        "issues": []
+      }
+    },
+    {
+      "width": 480,
+      "height": 800,
+      "overflow": {
+        "docW": 480,
+        "overflowPx": 0,
+        "offenders": [],
+        "clipped": [],
+        "issues": []
+      },
+      "screenshots": [
+        "home-480-0.png",
+        "home-480-35.png",
+        "home-480-70.png",
+        "home-480-100.png"
+      ],
+      "overflow_after_scroll": {
+        "docW": 480,
+        "overflowPx": 0,
+        "offenders": [],
+        "clipped": [],
+        "issues": []
+      }
+    },
+    {
+      "width": 768,
+      "height": 900,
+      "overflow": {
+        "docW": 768,
+        "overflowPx": 0,
+        "offenders": [],
+        "clipped": [],
+        "issues": []
+      },
+      "screenshots": [
+        "home-768-0.png",
+        "home-768-35.png",
+        "home-768-70.png",
+        "home-768-100.png"
+      ],
+      "overflow_after_scroll": {
+        "docW": 768,
+        "overflowPx": 0,
+        "offenders": [],
+        "clipped": [],
+        "issues": []
+      }
+    },
+    {
+      "width": 1024,
+      "height": 900,
+      "overflow": {
+        "docW": 1024,
+        "overflowPx": 0,
+        "offenders": [],
+        "clipped": [],
+        "issues": []
+      },
+      "screenshots": [
+        "home-1024-0.png",
+        "home-1024-35.png",
+        "home-1024-70.png",
+        "home-1024-100.png"
+      ],
+      "overflow_after_scroll": {
+        "docW": 1024,
+        "overflowPx": 0,
+        "offenders": [],
+        "clipped": [],
+        "issues": []
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "overflow": {
+        "docW": 1440,
+        "overflowPx": 0,
+        "offenders": [],
+        "clipped": [],
+        "issues": []
+      },
+      "screenshots": [
+        "home-1440-0.png",
+        "home-1440-35.png",
+        "home-1440-70.png",
+        "home-1440-100.png"
+      ],
+      "overflow_after_scroll": {
+        "docW": 1440,
+        "overflowPx": 0,
+        "offenders": [],
+        "clipped": [],
+        "issues": []
+      }
+    }
+  ],
+  "interactions": [
+    {
+      "test": "mobile menu opens",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "test": "mobile menu closes",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "test": "search sheet opens",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "test": "search returns results",
+      "ok": true,
+      "note": "(4 results)"
+    },
+    {
+      "test": "quick view opens",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "test": "add to bag opens cart",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "test": "cart quantity updates",
+      "ok": true,
+      "note": "(quantity=2)"
+    },
+    {
+      "test": "remove from cart works",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "test": "wishlist toggle + notice",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "test": "product page no horizontal overflow",
+      "ok": true,
+      "note": "(0px)"
+    },
+    {
+      "test": "shop page no horizontal overflow",
+      "ok": true,
+      "note": "(0px)"
+    },
+    {
+      "test": "touch targets >=36px on home",
+      "ok": true,
+      "note": "([])"
+    },
+    {
+      "test": "desktop nav links visible",
+      "ok": true,
+      "note": "(4 links)"
+    },
+    {
+      "test": "hamburger hidden on desktop",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "test": "desktop quick view opens",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "test": "desktop add to bag opens cart",
+      "ok": true,
+      "note": ""
+    }
+  ]
+}
